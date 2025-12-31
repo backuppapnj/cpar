@@ -1,0 +1,253 @@
+{
+	"meta": {
+		"generatedAt": "2025-12-31T15:21:11.171Z",
+		"tasksAnalyzed": 30,
+		"totalTasks": 30,
+		"analysisCount": 30,
+		"thresholdScore": 6,
+		"projectName": "Task Master",
+		"usedResearch": true
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "Inisialisasi Proyek Laravel 12 & Konfigurasi Lingkungan",
+			"complexityScore": 2,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break down the Laravel 12 initialization into specific steps: composer creation, .env configuration for MySQL 9.x, timezone setting, and Git initialization. Include a step for installing helper tools.",
+			"reasoning": "Standard setup task using established CLI tools. Low complexity as it relies on scaffolding."
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "Setup Autentikasi dengan Breeze & Inertia React",
+			"complexityScore": 3,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Detail steps for installing Laravel Breeze with React/TS/Inertia stack, verifying package.json versions, and configuring the HandleInertiaRequests middleware.",
+			"reasoning": "Automated by Laravel Breeze, but verifying React 19/Inertia v2 compatibility and TypeScript configuration adds slight complexity."
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "Implementasi Enum & Constants",
+			"complexityScore": 2,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create tasks for defining CparStatus, UserRole, and UrgencyLevel enums. Include adding helper methods for label/color mapping if needed for UI.",
+			"reasoning": "Basic PHP class definition. Minimal logic involved."
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "Desain Skema Database & Migrasi",
+			"complexityScore": 6,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "List specific migration files needed (users, departments, categories, cpars, approvals, comments, attachments). Detail the foreign key constraints and specific columns for each.",
+			"reasoning": "Critical foundation. Incorrect schema (especially for approvals and self-referencing departments) causes high technical debt. Requires careful relational design."
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "Implementasi Model Eloquent & Relasi",
+			"complexityScore": 4,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Create tasks for each model (User, Cpar, etc.) defining specific relationships (belongsTo, hasMany), fillable attributes, and Enum casting.",
+			"reasoning": "Standard Eloquent definition, but requires accuracy in defining inverse relationships and eager loading setup."
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "Setup Seeders & Model Factories",
+			"complexityScore": 3,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Define factories for generating realistic dummy data. Create specific seeders for static data (Roles, Departments) and a main DatabaseSeeder for development data.",
+			"reasoning": "Routine development task, essential for testing but technically straightforward."
+		},
+		{
+			"taskId": 7,
+			"taskTitle": "Implementasi Role-Based Access Control (Policies)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Draft the CparPolicy methods (view, create, update, delete, approve). Define logic for mapping UserRole enums to these permissions.",
+			"reasoning": "Security critical. Logic for 'who can approve what' can get complex (e.g., verifying department ownership)."
+		},
+		{
+			"taskId": 8,
+			"taskTitle": "Setup Frontend Styling (Tailwind 4 & Shadcn/ui)",
+			"complexityScore": 4,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Detail steps for initializing Tailwind 4, running shadcn init, and installing specific required components (Button, Card, Table, etc.).",
+			"reasoning": "Configuration heavy. Tailwind 4 might have breaking changes/new config patterns compared to v3. Shadcn requires component-by-component installation."
+		},
+		{
+			"taskId": 9,
+			"taskTitle": "Backend: Admin Management Controllers",
+			"complexityScore": 4,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create tasks for UserController, DepartmentController, CategoryController. Include implementation of index, store, update, destroy methods with validation.",
+			"reasoning": "Standard CRUD operations. Complexity lies mainly in validation and error handling."
+		},
+		{
+			"taskId": 10,
+			"taskTitle": "Frontend: Admin Management Pages",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Design tasks for React pages (UserList, DepartmentList). Include integration of Shadcn Table, Dialog forms for Create/Edit, and Inertia router calls.",
+			"reasoning": "Requires managing UI state, modal visibility, and form submission logic via Inertia."
+		},
+		{
+			"taskId": 11,
+			"taskTitle": "Backend: CparService (Core Logic)",
+			"complexityScore": 7,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break down CparService into methods: generating custom ticket numbers, handling file uploads transactionally, and creating the CPAR record with initial status.",
+			"reasoning": "Core business logic. Ticket generation needs concurrency safety. File uploads need proper storage handling."
+		},
+		{
+			"taskId": 12,
+			"taskTitle": "Backend: ApprovalService (Workflow Engine)",
+			"complexityScore": 9,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Detail the state machine logic: validating transitions (e.g., Submitted->Reviewing), updating CPAR status, logging history in cpar_approvals, and handling rejections.",
+			"reasoning": "High complexity. State machines are prone to logic bugs. Needs robust validation to prevent illegal state transitions."
+		},
+		{
+			"taskId": 13,
+			"taskTitle": "Backend: CparController",
+			"complexityScore": 3,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Define controller methods that utilize CparService. Focus on Request validation separation and response formatting for Inertia.",
+			"reasoning": "Thin controller pattern recommended. Most logic resides in Services."
+		},
+		{
+			"taskId": 14,
+			"taskTitle": "Frontend: Layout & Navigation",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create tasks for AppLayout component, responsive Sidebar implementation, and dynamic navigation menu based on user Role.",
+			"reasoning": "UI structure foundation. Dynamic menu based on roles requires careful prop passing from Inertia."
+		},
+		{
+			"taskId": 15,
+			"taskTitle": "Frontend: CPAR List (Index Page)",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Outline implementation of the Data Table: defining columns, server-side filtering hooks, pagination UI, and status badge rendering.",
+			"reasoning": "Data-heavy component. Needs efficient state management for filters and smooth UX."
+		},
+		{
+			"taskId": 16,
+			"taskTitle": "Frontend: CPAR Creation Form",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Detail form fields implementation (Select, Textarea, File Input). Include validation error display and progress bar for file uploads.",
+			"reasoning": "Complex form with multiple input types and file handling."
+		},
+		{
+			"taskId": 17,
+			"taskTitle": "Frontend: CPAR Detail View (Informasi Dasar)",
+			"complexityScore": 4,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create tasks for building the Detail view layout: Header info, Status indicators, and displaying attachments safely.",
+			"reasoning": "Read-only view mostly, but requires clean layout structure."
+		},
+		{
+			"taskId": 18,
+			"taskTitle": "Backend: ApprovalController & Endpoints",
+			"complexityScore": 3,
+			"recommendedSubtasks": 2,
+			"expansionPrompt": "Define the approve/reject endpoint logic, delegating to ApprovalService and handling redirection/feedback.",
+			"reasoning": "Simple entry point calling complex service logic."
+		},
+		{
+			"taskId": 19,
+			"taskTitle": "Frontend: Komponen Approval Workflow & Timeline",
+			"complexityScore": 6,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Design the ApprovalAction component (conditional rendering based on permissions) and the vertical Timeline visualizer for approval history.",
+			"reasoning": "Requires conditional rendering logic and visual representation of historical data."
+		},
+		{
+			"taskId": 20,
+			"taskTitle": "Frontend: Form Root Cause Analysis (RCA)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create tasks for the RCA input section. Include specific fields for Corrective/Preventive actions and validation logic.",
+			"reasoning": "Another form component, but integrated into the workflow lifecycle."
+		},
+		{
+			"taskId": 21,
+			"taskTitle": "Backend: NotificationService (Email)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "List required Mailables. Define the service logic to trigger emails via Queue based on events.",
+			"reasoning": "Asynchronous setup required. Email template design takes time."
+		},
+		{
+			"taskId": 22,
+			"taskTitle": "Backend: In-App Notification System",
+			"complexityScore": 4,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Setup database notifications table. Create Notification class. Implement logic to store notifications on key events.",
+			"reasoning": "Laravel provides built-in support, reducing complexity."
+		},
+		{
+			"taskId": 23,
+			"taskTitle": "Frontend: Notification Center",
+			"complexityScore": 4,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Build the Notification Dropdown UI. Implement logic to fetch unread count and mark as read.",
+			"reasoning": "UI interaction component. Needs dynamic updates."
+		},
+		{
+			"taskId": 24,
+			"taskTitle": "Backend: DashboardController & Stats Aggregation",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Define aggregation queries for dashboard metrics (counts per status, department, monthly trends).",
+			"reasoning": "Requires writing optimized SQL/Eloquent queries for aggregation."
+		},
+		{
+			"taskId": 25,
+			"taskTitle": "Frontend: Dashboard Visualization",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Integrate chart library (e.g., Recharts). Create components for Pie Chart and Bar Chart using data props.",
+			"reasoning": "Data visualization requires specific library knowledge and config."
+		},
+		{
+			"taskId": 26,
+			"taskTitle": "Backend: ReportController & Export Service",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Implement PDF and Excel generation logic. Define data scope for reports and formatting requirements.",
+			"reasoning": "Generating files (PDF/Excel) often involves formatting challenges and dependency management."
+		},
+		{
+			"taskId": 27,
+			"taskTitle": "Frontend: Reporting UI",
+			"complexityScore": 3,
+			"recommendedSubtasks": 2,
+			"expansionPrompt": "Create a simple form for selecting report parameters (date range, type) and triggering the download.",
+			"reasoning": "Simple form with direct file download action."
+		},
+		{
+			"taskId": 28,
+			"taskTitle": "Implementasi Deadline Reminder Scheduler",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Create the Artisan command for checking deadlines. Schedule it in console kernel. detailed logic for identifying 'near deadline' items.",
+			"reasoning": "Requires precise date comparison logic and scheduled task testing."
+		},
+		{
+			"taskId": 29,
+			"taskTitle": "Security & Validation Hardening",
+			"complexityScore": 5,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Review file upload validation rules. Audit route permissions. Implement sanitation for rich text inputs.",
+			"reasoning": "Critical for production readiness. Requires an audit mindset."
+		},
+		{
+			"taskId": 30,
+			"taskTitle": "Deployment Preparation & Final Polish",
+			"complexityScore": 6,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Create deployment checklist: ENV configuration, storage linking, optimization commands (config:cache), and Supervisor setup for queues.",
+			"reasoning": "Environment specific. Mistakes here cause downtime or broken features."
+		}
+	]
+}

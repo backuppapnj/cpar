@@ -1,0 +1,1784 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Inisialisasi Proyek Laravel 12 & Konfigurasi Lingkungan",
+        "description": "Setup awal proyek menggunakan Laravel 12, konfigurasi database MySQL 9.x, dan environment variables.",
+        "details": "Jalankan 'composer create-project laravel/laravel cpar-papenajam'. Konfigurasi file .env untuk koneksi database MySQL 9.x. Pastikan APP_TIMEZONE diset ke 'Asia/Makassar' (WITA) sesuai lokasi PA Penajam. Setup Git repository. Instalasi helper development seperti 'laravel-ide-helper'.",
+        "testStrategy": "Verifikasi koneksi database dengan 'php artisan migrate:status'. Pastikan homepage default Laravel dapat diakses.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Proyek Laravel 12 dengan Composer",
+            "description": "Jalankan perintah composer untuk membuat proyek Laravel 12 baru dengan nama folder cpar-papenajam.",
+            "dependencies": [],
+            "details": "Gunakan perintah 'composer create-project laravel/laravel cpar-papenajam' sesuai spesifikasi proyek. Masuk ke direktori proyek setelah selesai dan jalankan 'php artisan key:generate' jika diperlukan.",
+            "status": "pending",
+            "testStrategy": "Verifikasi direktori proyek dibuat dan file composer.json berisi versi Laravel 12.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Konfigurasi File .env untuk Database MySQL 9.x",
+            "description": "Salin .env.example ke .env dan atur variabel koneksi database MySQL 9.x beserta environment variables lainnya.",
+            "dependencies": [
+              1
+            ],
+            "details": "Set DB_CONNECTION=mysql, DB_HOST=127.0.0.1, DB_PORT=3306 (atau port MySQL 9.x), DB_DATABASE, DB_USERNAME, DB_PASSWORD sesuai setup lokal/server. Pastikan APP_ENV=local.",
+            "status": "pending",
+            "testStrategy": "Jalankan 'php artisan config:clear' dan cek apakah variabel .env terbaca dengan 'php artisan tinker'.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Set Timezone dan Generate Application Key",
+            "description": "Atur APP_TIMEZONE='Asia/Makassar' di file .env dan generate application key untuk proyek.",
+            "dependencies": [
+              2
+            ],
+            "details": "Edit APP_TIMEZONE=Asia/Makassar di .env sesuai lokasi PA Penajam (WITA). Jalankan 'php artisan key:generate --force' untuk membuat APP_KEY unik.",
+            "status": "pending",
+            "testStrategy": "Verifikasi dengan 'php artisan about' atau cek timestamp di log aplikasi.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Setup Git Repository dan Instal Helper Tools",
+            "description": "Inisialisasi Git, commit awal, dan instalasi package helper seperti laravel-ide-helper.",
+            "dependencies": [
+              3
+            ],
+            "details": "Jalankan 'git init', 'git add .', 'git commit -m \"Initial Laravel 12 setup\"'. Tambahkan 'composer require --dev barryvdh/laravel-ide-helper' dan publish config-nya.",
+            "status": "pending",
+            "testStrategy": "Cek 'git log' untuk commit awal dan jalankan 'php artisan ide-helper:generate' tanpa error.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 2,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Break down the Laravel 12 initialization into specific steps: composer creation, .env configuration for MySQL 9.x, timezone setting, and Git initialization. Include a step for installing helper tools.",
+        "updatedAt": "2025-12-31T17:18:47.724Z"
+      },
+      {
+        "id": "2",
+        "title": "Setup Autentikasi dengan Breeze & Inertia React",
+        "description": "Instalasi Laravel Breeze dengan stack React dan Inertia v2 untuk menangani autentikasi dasar.",
+        "details": "Jalankan 'php artisan breeze:install react --typescript'. Pastikan memilih opsi SSR jika diperlukan, namun untuk internal app CSR standar cukup. Verifikasi instalasi React 19 dan Inertia v2 di package.json. Konfigurasi 'HandleInertiaRequests' middleware untuk share data user global.",
+        "testStrategy": "Test alur Login, Register (bisa didisable nanti untuk public), dan Logout via browser.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Instalasi Laravel Breeze dengan React dan TypeScript",
+            "description": "Jalankan perintah instalasi Breeze untuk stack React dengan TypeScript dan pilih opsi CSR standar untuk internal app.",
+            "dependencies": [],
+            "details": "Gunakan 'php artisan breeze:install react --typescript'. Pilih opsi SSR jika diperlukan, tapi CSR cukup untuk app internal. Jalankan 'composer require laravel/breeze --dev' terlebih dahulu jika belum.",
+            "status": "pending",
+            "testStrategy": "Verifikasi scaffold autentikasi terinstall dengan cek routes/auth.php dan views autentikasi ada.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Verifikasi Versi React 19 dan Inertia v2 di package.json",
+            "description": "Periksa dan pastikan versi React 19 serta Inertia v2 terinstal dengan benar setelah instalasi.",
+            "dependencies": [
+              1
+            ],
+            "details": "Jalankan 'npm install' setelah breeze:install. Buka package.json, cek \"react\": \"^19.x\", \"@inertiajs/react\": \"^2.x\". Jika tidak sesuai, update manual dan jalankan npm install lagi.",
+            "status": "pending",
+            "testStrategy": "Cek console error saat 'npm run dev' dan pastikan tidak ada warning versi incompatibility.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Konfigurasi Middleware HandleInertiaRequests untuk Data User Global",
+            "description": "Setup middleware agar data user tersedia global di semua halaman Inertia React.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Edit app/Http/Middleware/HandleInertiaRequests.php. Tambahkan di share(): return array_merge(parent::share(request), ['auth' => ['user' => $request->user()], 'flash' => $request->session()->get('flash')]); Pastikan middleware terdaftar di bootstrap/app.php.",
+            "status": "pending",
+            "testStrategy": "Test akses {{ $page.props.auth.user }} di halaman dashboard setelah login, pastikan data user muncul.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 3,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Detail steps for installing Laravel Breeze with React/TS/Inertia stack, verifying package.json versions, and configuring the HandleInertiaRequests middleware."
+      },
+      {
+        "id": "3",
+        "title": "Implementasi Enum & Constants",
+        "description": "Membuat PHP Enums untuk standarisasi status, role, dan tingkat urgensi.",
+        "details": "Buat folder 'app/Enums'. Buat 'CparStatus' (Draft, Submitted, Reviewing, Investigating, Verifying, Approved, Closed, Rejected), 'UserRole' (Admin, Staff, Coordinator, Verifier, Head), dan 'UrgencyLevel'. Gunakan fitur Enum Laravel untuk casting model nanti.",
+        "testStrategy": "Unit test untuk memastikan Enum mengembalikan nilai/label yang benar.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Enum CparStatus",
+            "description": "Membuat PHP backed enum CparStatus dengan cases Draft, Submitted, Reviewing, Investigating, Verifying, Approved, Closed, Rejected di folder app/Enums.",
+            "dependencies": [],
+            "details": "Gunakan enum: string dengan cases sesuai spesifikasi. Tambahkan method label() dan color() menggunakan match statement untuk mapping UI (misal: Draft='draft' warna 'gray'). Pastikan kompatibel dengan Laravel casting[1].",
+            "status": "pending",
+            "testStrategy": "Unit test: assert CparStatus::cases() mengembalikan 8 cases, test label() dan color() return string yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Enum UserRole",
+            "description": "Membuat PHP backed enum UserRole dengan cases Admin, Staff, Coordinator, Verifier, Head di folder app/Enums.",
+            "dependencies": [],
+            "details": "Gunakan enum: string. Tambahkan helper method label() untuk display name dan permissionLevel() untuk RBAC logic (misal Admin=5, Staff=1). Siapkan untuk casting di User model[1][2].",
+            "status": "pending",
+            "testStrategy": "Unit test: verifikasi cases lengkap, test method permissionLevel() return integer sesuai hierarki.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat Enum UrgencyLevel dan Integrasi",
+            "description": "Membuat enum UrgencyLevel (Low, Medium, High, Critical) beserta helper methods untuk label dan color mapping.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Tentukan cases standar urgency. Tambahkan method label() dan color() (misal Critical='red'). Buat method cases() untuk dropdown UI dan validasi menggunakan Laravel Enum rule[1][2]. Dokumentasikan untuk casting di model.",
+            "status": "pending",
+            "testStrategy": "Unit test: cek semua cases valid, test mapping color sesuai spesifikasi UI, integrasi dengan CparStatus dan UserRole.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 2,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create tasks for defining CparStatus, UserRole, and UrgencyLevel enums. Include adding helper methods for label/color mapping if needed for UI."
+      },
+      {
+        "id": "4",
+        "title": "Desain Skema Database & Migrasi",
+        "description": "Membuat file migrasi untuk semua tabel utama sesuai ERD.",
+        "details": "Buat migrasi: 'users' (tambah kolom nip, role, department_id), 'departments' (parent_id self-ref), 'categories', 'cpars' (relasi ke user, dept, category), 'cpar_approvals' (log approval), 'cpar_comments', 'cpar_attachments'. Gunakan foreign key constraints on delete cascade/restrict yang sesuai.",
+        "testStrategy": "Jalankan 'php artisan migrate:fresh' tanpa error. Cek struktur tabel di database client.",
+        "priority": "high",
+        "dependencies": [
+          "3"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Migrasi Tabel Users",
+            "description": "Membuat migration file untuk tabel users dengan kolom tambahan nip, role, dan department_id sesuai spesifikasi.",
+            "dependencies": [],
+            "details": "Gunakan Schema::table untuk menambah kolom: $table->string('nip')->unique(); $table->enum('role', ['staff', 'panmud', 'panitera', 'ketua']); $table->foreignId('department_id')->constrained()->onDelete('restrict');",
+            "status": "pending",
+            "testStrategy": "Jalankan migrate dan cek kolom baru muncul di tabel users tanpa error foreign key.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Migrasi Tabel Departments",
+            "description": "Membuat migration file untuk tabel departments dengan self-referencing parent_id.",
+            "dependencies": [],
+            "details": "Buat kolom: $table->foreignId('parent_id')->nullable()->constrained('departments')->onDelete('restrict'); untuk hierarchical structure organisasi PA Penajam.",
+            "status": "pending",
+            "testStrategy": "Test migrate: pastikan bisa insert parent dan child department tanpa circular reference error.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat Migrasi Tabel Categories dan CPARs",
+            "description": "Membuat migration untuk tabel categories (sederhana) dan cpars dengan relasi ke user, department, category.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Categories: id, name, description. CPARs: user_id, department_id, category_id, title, description, status. Semua foreign key dengan onDelete('restrict') kecuali user_id onDelete('cascade').",
+            "status": "pending",
+            "testStrategy": "Migrate dan cek foreign key constraints berfungsi dengan insert test data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Buat Migrasi Tabel CPAR Approvals",
+            "description": "Membuat migration untuk tabel cpar_approvals sebagai log approval workflow.",
+            "dependencies": [
+              3
+            ],
+            "details": "Kolom: cpar_id, user_id (approver), status (pending/approved/rejected), approved_at, comments. Foreign keys: cpar_id cascade, user_id restrict.",
+            "status": "pending",
+            "testStrategy": "Test: insert approval record, pastikan relasi ke cpar dan user valid.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Buat Migrasi Tabel CPAR Comments",
+            "description": "Membuat migration untuk tabel cpar_comments untuk diskusi CPAR.",
+            "dependencies": [
+              3
+            ],
+            "details": "Kolom: cpar_id, user_id, comment, created_at. Foreign keys: cpar_id onDelete('cascade'), user_id onDelete('restrict').",
+            "status": "pending",
+            "testStrategy": "Test insert comment, hapus cpar → comments ikut terhapus (cascade).",
+            "parentId": "undefined"
+          },
+          {
+            "id": 6,
+            "title": "Buat Migrasi CPAR Attachments & Test Lengkap",
+            "description": "Membuat migration tabel cpar_attachments dan testing keseluruhan schema.",
+            "dependencies": [
+              4,
+              5
+            ],
+            "details": "Attachments: cpar_id, file_path, file_name, uploaded_by (user_id). Foreign keys cascade untuk cpar_id. Test: php artisan migrate:fresh --seed tanpa error.",
+            "status": "pending",
+            "testStrategy": "Jalankan migrate:fresh, cek semua tabel dan constraints di database client, test delete cascade/restrict behavior.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 6,
+        "expansionPrompt": "List specific migration files needed (users, departments, categories, cpars, approvals, comments, attachments). Detail the foreign key constraints and specific columns for each."
+      },
+      {
+        "id": "5",
+        "title": "Implementasi Model Eloquent & Relasi",
+        "description": "Membuat Model Eloquent dengan definisi relasi, casting, dan fillable properties.",
+        "details": "Generate model: User, Department, Category, Cpar, CparApproval, CparComment, CparAttachment. Definisikan relasi (hasMany, belongsTo). Terapkan casting Enum untuk status dan role. Tambahkan Accessor/Mutator jika perlu (misal: formatted_date).",
+        "testStrategy": "Buat Unit Test untuk memverifikasi relasi model (misal: $cpar->user mengembalikan objek User).",
+        "priority": "high",
+        "dependencies": [
+          "4"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Model User Eloquent",
+            "description": "Membuat model User dengan fillable properties, casting untuk role enum, dan relasi ke Department serta CPAR.",
+            "dependencies": [],
+            "details": "Gunakan php artisan make:model User. Definisikan $fillable=['name','email','role','department_id'], casts=['role'=>UserRole::class]. Relasi: belongsTo(Department::class), hasMany(Cpar::class,'reporter_id').",
+            "status": "pending",
+            "testStrategy": "Test $user->department dan $user->cpars() mengembalikan relasi benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Model Department Eloquent",
+            "description": "Membuat model Department dengan fillable dan relasi ke User.",
+            "dependencies": [],
+            "details": "Gunakan php artisan make:model Department. $fillable=['name','description']. Relasi: hasMany(User::class). Tambahkan accessor untuk formatted_name jika perlu.",
+            "status": "pending",
+            "testStrategy": "Verifikasi $department->users mengembalikan collection User.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat Model Category Eloquent",
+            "description": "Membuat model Category dengan fillable dan relasi ke CPAR.",
+            "dependencies": [],
+            "details": "php artisan make:model Category. $fillable=['name','description']. Relasi: hasMany(Cpar::class). Casting jika ada enum category_type.",
+            "status": "pending",
+            "testStrategy": "Test $category->cpars mengembalikan CPAR terkait.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Buat Model Cpar dan Relasi Utama",
+            "description": "Membuat model CPAR dengan status enum casting, fillable lengkap, dan relasi ke User, Category, Department.",
+            "dependencies": [],
+            "details": "php artisan make:model Cpar. $fillable=['title','description','status','category_id','reporter_id','target_date'], casts=['status'=>CparStatus::class]. Relasi: belongsTo(User::class,'reporter_id'), belongsTo(Category::class), hasMany(CparApproval::class), hasMany(CparComment::class), hasMany(CparAttachment::class). Tambah accessor formatted_target_date.",
+            "status": "pending",
+            "testStrategy": "Test $cpar->reporter, $cpar->approvals, $cpar->status casting.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Buat Model Pendukung CPAR (Approval, Comment, Attachment)",
+            "description": "Membuat model CparApproval, CparComment, CparAttachment dengan relasi inverse ke Cpar dan User.",
+            "dependencies": [
+              4
+            ],
+            "details": "php artisan make:model CparApproval -m, sama untuk Comment & Attachment. CparApproval: belongsTo(Cpar::class), belongsTo(User::class,'approver_id'), casts status. Comment: belongsTo(Cpar), belongsTo(User). Attachment: belongsTo(Cpar), $fillable=['file_path'].",
+            "status": "pending",
+            "testStrategy": "Test inverse relasi: $approval->cpar dan $cpar->approvals() eager loading.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Create tasks for each model (User, Cpar, etc.) defining specific relationships (belongsTo, hasMany), fillable attributes, and Enum casting."
+      },
+      {
+        "id": "6",
+        "title": "Setup Seeders & Model Factories",
+        "description": "Membuat data dummy untuk development dan data master awal.",
+        "details": "Buat Factory untuk semua model utama. Buat Seeder: 'RoleSeeder' (jika pakai Spatie) atau hardcode di UserSeeder, 'DepartmentSeeder' (sesuai struktur organisasi PA Penajam), 'CategorySeeder' (Layanan, Sarpras, SDM, dll). UserSeeder harus membuat akun untuk setiap Persona (Staf, Panmud, Panitera, Ketua).",
+        "testStrategy": "Jalankan 'php artisan db:seed'. Pastikan tabel terisi data yang valid dan relasional.",
+        "priority": "medium",
+        "dependencies": [
+          "5"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Model Factories untuk Semua Model Utama",
+            "description": "Membuat factory classes untuk User, Department, Category, CPAR, dan model terkait lainnya menggunakan php artisan make:factory.",
+            "dependencies": [],
+            "details": "Gunakan Faker untuk generate data realistis: nama, email, NIP untuk User; nama departemen dengan parent_id untuk Department; nama kategori untuk Category. Definisikan states untuk role/persona berbeda (Staf, Panmud, dll). Pastikan relasi antar model ditangani dengan factory states[1][3].",
+            "status": "pending",
+            "testStrategy": "Jalankan User::factory()->create() di tinker, verifikasi data tersimpan dengan benar di DB.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat RoleSeeder dan UserSeeder",
+            "description": "Seeder untuk role (Spatie atau hardcoded) dan user persona spesifik (Staf, Panmud, Panitera, Ketua).",
+            "dependencies": [
+              1
+            ],
+            "details": "Jika pakai Spatie Permission: RoleSeeder buat role 'admin', 'staff', dll lalu assign ke UserSeeder. UserSeeder gunakan factory dengan states untuk setiap persona, set department_id dan role_id yang sesuai[2][7].",
+            "status": "pending",
+            "testStrategy": "php artisan db:seed --class=RoleSeeder; cek roles dan users di DB.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat DepartmentSeeder dan CategorySeeder",
+            "description": "Seeder untuk data master statis: struktur organisasi PA Penajam dan kategori Layanan/Sarpras/SDM.",
+            "dependencies": [
+              1
+            ],
+            "details": "DepartmentSeeder: hardcode hierarki PA Penajam (parent_id self-ref). CategorySeeder: buat kategori tetap ['Layanan', 'Sarpras', 'SDM', dll]. Gunakan nama dan kode yang sesuai struktur organisasi[1][2].",
+            "status": "pending",
+            "testStrategy": "php artisan db:seed --class=DepartmentSeeder --class=CategorySeeder; verifikasi data master lengkap.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Setup DatabaseSeeder dan Testing",
+            "description": "Integrasi semua seeder ke DatabaseSeeder utama dan test komprehensif.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Di DatabaseSeeder.php: $this->call([RoleSeeder::class, DepartmentSeeder::class, CategorySeeder::class, UserSeeder::class]); Tambahkan factory mass create untuk data development CPAR, comments, attachments[3].",
+            "status": "pending",
+            "testStrategy": "php artisan migrate:fresh --seed; cek semua tabel terisi, relasi valid, tidak ada foreign key error.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 3,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Define factories for generating realistic dummy data. Create specific seeders for static data (Roles, Departments) and a main DatabaseSeeder for development data."
+      },
+      {
+        "id": "7",
+        "title": "Implementasi Role-Based Access Control (Policies)",
+        "description": "Mengatur otorisasi menggunakan Laravel Policies.",
+        "details": "Buat 'CparPolicy'. Definisikan method: viewAny, view, create, update (hanya pelapor/admin), approve (hanya coordinator/verifier/head), delete. Register policy di AuthServiceProvider (atau auto-discovery di Laravel 12). Logika harus mengecek $user->role.",
+        "testStrategy": "Unit test dengan 'actingAs(\"staff\")' mencoba akses fitur admin harus return 403.",
+        "priority": "high",
+        "dependencies": [
+          "5"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Kelas CparPolicy",
+            "description": "Generate policy class CparPolicy menggunakan Artisan command dan setup struktur dasar.",
+            "dependencies": [],
+            "details": "Jalankan `php artisan make:policy CparPolicy --model=Cpar` untuk generate policy dengan method standar (viewAny, view, create, update, delete). Import model Cpar dan User di policy.",
+            "status": "pending",
+            "testStrategy": "Verifikasi file app/Policies/CparPolicy.php terbuat dengan method skeleton yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Draft Method viewAny dan view",
+            "description": "Implementasikan logika untuk method viewAny (lihat semua CPAR) dan view (lihat CPAR spesifik) berdasarkan role user.",
+            "dependencies": [
+              1
+            ],
+            "details": "viewAny: Admin, Coordinator, Verifier, Head bisa lihat semua. view: Semua role bisa lihat CPAR spesifik. Gunakan $user->role dari UserRole enum untuk pengecekan.",
+            "status": "pending",
+            "testStrategy": "Unit test: actingAs admin/staff, assert true/false untuk viewAny.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Draft Method create, update, delete",
+            "description": "Implementasikan method create, update (hanya pelapor/admin), dan delete berdasarkan role dan ownership.",
+            "dependencies": [
+              1
+            ],
+            "details": "create: Semua role bisa. update: Hanya pelapor (owner) atau Admin. delete: Hanya Admin. Tambahkan pengecekan $user->id === $cpar->user_id untuk pelapor.",
+            "status": "pending",
+            "testStrategy": "Unit test: actingAs pelapor/admin/staff, test akses update CPAR milik sendiri/ orang lain.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Draft Method approve dan Register Policy",
+            "description": "Buat method approve (hanya coordinator/verifier/head) dan register policy di AuthServiceProvider.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "approve: Cek if $user->role in [Coordinator, Verifier, Head]. Register di AuthServiceProvider: Cpar::class => CparPolicy::class dan $this->registerPolicies(). Cek auto-discovery Laravel 12.",
+            "status": "pending",
+            "testStrategy": "Unit test approve: actingAs coordinator/staff, test approve CPAR. Feature test: akses controller dengan policy harus return 403 jika unauthorized.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Draft the CparPolicy methods (view, create, update, delete, approve). Define logic for mapping UserRole enums to these permissions."
+      },
+      {
+        "id": "8",
+        "title": "Setup Frontend Styling (Tailwind 4 & Shadcn/ui)",
+        "description": "Konfigurasi Tailwind CSS v4 dan instalasi komponen base UI.",
+        "details": "Pastikan Tailwind v4 terkonfigurasi di file CSS utama. Jalankan 'npx shadcn@latest init'. Install komponen dasar: Button, Input, Select, Card, Table, Badge, Dialog, Form, Textarea, Toast. Sesuaikan 'tailwind.config.js' (atau CSS variables) dengan branding PA Penajam (opsional).",
+        "testStrategy": "Render halaman sample dengan komponen Button dan Card shadcn. Pastikan style termuat.",
+        "priority": "medium",
+        "dependencies": [
+          "2"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Instalasi Tailwind CSS v4",
+            "description": "Instal Tailwind CSS versi 4 beserta dependensi PostCSS yang diperlukan untuk proyek frontend.",
+            "dependencies": [],
+            "details": "Jalankan perintah npm install tailwindcss@4 postcss@latest autoprefixer@latest. Buat file postcss.config.mjs dengan konfigurasi plugin Tailwind v4 sesuai dokumentasi resmi.",
+            "status": "pending",
+            "testStrategy": "Verifikasi instalasi dengan mengecek package.json dan pastikan tidak ada error saat npm install.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Konfigurasi Tailwind CSS di File Utama",
+            "description": "Setup file CSS utama dengan @import Tailwind v4 dan definisi @theme untuk design tokens dasar.",
+            "dependencies": [
+              1
+            ],
+            "details": "Buat atau update file CSS utama (misal: src/index.css) dengan @import 'tailwindcss'; dan @theme { --color-primary: ... } sesuai branding PA Penajam. Hapus tailwind.config.js lama jika ada.",
+            "status": "pending",
+            "testStrategy": "Build proyek dan pastikan tidak ada error CSS compilation. Cek apakah utility classes Tailwind tersedia.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Inisialisasi Shadcn/ui",
+            "description": "Jalankan perintah init shadcn untuk setup konfigurasi komponen UI base di proyek.",
+            "dependencies": [
+              2
+            ],
+            "details": "Jalankan npx shadcn@latest init. Pilih konfigurasi sesuai stack (React/Next.js), tentukan path components dan styles. Pastikan globals.css dan components.json ter-generate dengan benar.",
+            "status": "pending",
+            "testStrategy": "Verifikasi file components.json dan folder components/ui terbuat. Import Button di halaman test untuk cek setup.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Instalasi Komponen Shadcn Dasar",
+            "description": "Instal semua komponen UI yang dibutuhkan: Button, Input, Select, Card, Table, Badge, Dialog, Form, Textarea, Toast.",
+            "dependencies": [
+              3
+            ],
+            "details": "Jalankan npx shadcn@latest add button input select card table badge dialog form textarea toast secara berurutan. Pastikan setiap komponen tersimpan di folder components/ui.",
+            "status": "pending",
+            "testStrategy": "Render sample page dengan semua komponen terinstal untuk memastikan tidak ada import error atau missing dependencies.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Testing dan Verifikasi Styling",
+            "description": "Buat halaman sample untuk test render semua komponen dan pastikan Tailwind v4 styling berfungsi.",
+            "dependencies": [
+              4
+            ],
+            "details": "Buat file test page (misal: TestStyling.tsx) yang menggunakan Button, Card, Input, Table, dll. Jalankan dev server dan verifikasi styling responsive + dark mode jika dikonfigurasi.",
+            "status": "pending",
+            "testStrategy": "Pastikan semua komponen render dengan style Tailwind v4 yang benar. Test responsive di mobile/desktop dan verifikasi tidak ada console error.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Detail steps for initializing Tailwind 4, running shadcn init, and installing specific required components (Button, Card, Table, etc.)."
+      },
+      {
+        "id": "9",
+        "title": "Backend: Admin Management Controllers",
+        "description": "Membuat Controller untuk manajemen Master Data (User, Department, Category).",
+        "details": "Buat 'Admin/UserController', 'CategoryController', 'DepartmentController'. Implementasi CRUD standar. Validasi input menggunakan FormRequest terpisah. Return response menggunakan Inertia::render.",
+        "testStrategy": "Feature test: Admin bisa create user baru, user non-admin ditolak.",
+        "priority": "medium",
+        "dependencies": [
+          "7"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Admin/UserController dengan CRUD",
+            "description": "Implementasikan UserController di namespace Admin untuk manajemen user master data dengan operasi CRUD lengkap.",
+            "dependencies": [],
+            "details": "Gunakan php artisan make:controller Admin/UserController --resource. Implementasikan method index (list user), create, store (dengan UserStoreRequest), show, edit, update (dengan UserUpdateRequest), destroy. Return Inertia::render untuk semua response. Tambahkan validasi role admin dan pagination[1][3][7].",
+            "status": "pending",
+            "testStrategy": "Feature test: Admin bisa CRUD user, non-admin ditolak akses. Test validasi input gagal dan sukses.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat DepartmentController dengan CRUD",
+            "description": "Implementasikan DepartmentController untuk manajemen department master data dengan operasi CRUD standar.",
+            "dependencies": [],
+            "details": "Buat controller dengan php artisan make:controller Admin/DepartmentController --resource. Method: index (list dengan search), store (DepartmentStoreRequest), update (DepartmentUpdateRequest), destroy. Gunakan Inertia::render dan Eloquent untuk query. Validasi unik nama department[1][2][4].",
+            "status": "pending",
+            "testStrategy": "Feature test endpoint CRUD department. Pastikan validasi nama unik dan soft delete berfungsi.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat CategoryController dengan CRUD",
+            "description": "Implementasikan CategoryController untuk manajemen category master data dengan operasi CRUD lengkap.",
+            "dependencies": [],
+            "details": "Generate CategoryController --resource di folder Admin. Implementasi index, store (CategoryStoreRequest), update, destroy dengan Inertia response. Tambahkan relasi jika ada foreign key ke department. Handle error validation dan flash message[3][5][8].",
+            "status": "pending",
+            "testStrategy": "Test feature: CRUD category sebagai admin. Verifikasi response Inertia dan validasi input",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create tasks for UserController, DepartmentController, CategoryController. Include implementation of index, store, update, destroy methods with validation."
+      },
+      {
+        "id": "10",
+        "title": "Frontend: Admin Management Pages",
+        "description": "Membuat halaman React untuk manajemen Master Data.",
+        "details": "Buat pages di 'resources/js/Pages/Admin/'. Gunakan komponen Table shadcn untuk list data. Gunakan Dialog/Modal untuk Form Create/Edit agar UX lebih cepat. Integrasi dengan Admin Controllers.",
+        "testStrategy": "Manual test: Tambah departemen baru, pastikan muncul di list.",
+        "priority": "low",
+        "dependencies": [
+          "8",
+          "9"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Halaman UserList dengan Shadcn Table",
+            "description": "Membuat komponen UserList.tsx di resources/js/Pages/Admin/ untuk menampilkan daftar user menggunakan Shadcn Table component.",
+            "dependencies": [],
+            "details": "Gunakan Inertia props untuk fetch data user dari Admin Controller. Implementasikan Table dengan kolom: ID, Name, Email, Role, Actions. Tambahkan pagination jika data banyak.",
+            "status": "pending",
+            "testStrategy": "Pastikan table menampilkan data user dari backend dan kolom Actions memiliki tombol Edit/Delete.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Dialog Form Create/Edit User",
+            "description": "Membuat reusable Dialog component untuk form Create dan Edit user di halaman UserList.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Shadcn Dialog/Modal. Form fields: Name (Input), Email (Input), Role (Select), Password (Input - Create only). State management untuk modal visibility dan form data.",
+            "status": "pending",
+            "testStrategy": "Buka dialog Edit, ubah data, submit - pastikan form tidak error dan data terupdate.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Integrasi Form User dengan Inertia Router",
+            "description": "Menghubungkan form Create/Edit User dengan Inertia router calls ke Admin Controller.",
+            "dependencies": [
+              2
+            ],
+            "details": "Gunakan useForm() dari @inertiajs/react. Implementasi POST /admin/users (create), PUT /admin/users/{id} (edit), DELETE /admin/users/{id}. Handle success redirect dan error validation.",
+            "status": "pending",
+            "testStrategy": "Submit form kosong - muncul error validasi. Submit data valid - redirect ke UserList dengan flash message.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Buat Halaman DepartmentList (Duplikasi Pattern)",
+            "description": "Membuat halaman DepartmentList.tsx dengan pola sama seperti UserList untuk manajemen departemen.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Duplikasi struktur UserList: Table (Name, Description, Actions), Dialog Create/Edit, Inertia integration. Sesuaikan fields untuk Department model dan routes AdminController.",
+            "status": "pending",
+            "testStrategy": "Tambah departemen baru via dialog, pastikan muncul di table setelah refresh/redirect.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Design tasks for React pages (UserList, DepartmentList). Include integration of Shadcn Table, Dialog forms for Create/Edit, and Inertia router calls."
+      },
+      {
+        "id": "11",
+        "title": "Backend: CparService (Core Logic)",
+        "description": "Service Layer untuk menangani logika bisnis pembuatan dan update CPAR.",
+        "details": "Buat 'App/Services/CparService.php'. Method: 'createCpar' (generate nomor tiket otomatis format CPAR/YYYY/MM/XXX, handle upload file), 'updateProgress' (logika update status & RCA). Pisahkan logika database dari Controller.",
+        "testStrategy": "Unit test service method secara terisolasi. Cek format nomor tiket.",
+        "priority": "high",
+        "dependencies": [
+          "5"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Kelas CparService Dasar",
+            "description": "Membuat file App/Services/CparService.php dengan struktur dasar service layer Laravel.",
+            "dependencies": [],
+            "details": "Gunakan namespace App\\Services, inject model Cpar dan User jika diperlukan. Implementasikan dependency injection untuk testability sesuai best practice service layer[1][2].",
+            "status": "pending",
+            "testStrategy": "Unit test instantiation service tanpa error.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Generate Nomor Tiket CPAR",
+            "description": "Buat method generateTicketNumber() dengan format CPAR/YYYY/MM/XXX yang aman concurrency.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan DB::transaction, query max sequence bulan ini, pad dengan zero. Handle race condition dengan locking atau atomic increment untuk keamanan[1].",
+            "status": "pending",
+            "testStrategy": "Test format output, concurrency simulation dengan multiple calls bersamaan.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Handle Upload File Secara Transaksional",
+            "description": "Buat method handleFileUpload() yang menyimpan file dengan transaksi database.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Storage::disk('public'), simpan path ke database, rollback jika gagal. Integrasikan dengan generate ticket untuk nama file unik[1].",
+            "status": "pending",
+            "testStrategy": "Test upload sukses, rollback jika DB transaction fail, cek file di storage.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Integrasi Method createCpar Lengkap",
+            "description": "Gabungkan ticket generation, file upload, dan create record CPAR dalam satu method.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Method createCpar($data) wrap dalam DB::transaction, set initial status 'draft', log user creator. Return Cpar model dengan ticket number[1][2].",
+            "status": "pending",
+            "testStrategy": "Unit test full flow: input data valid, output Cpar dengan ticket & file tersimpan.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 7,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Break down CparService into methods: generating custom ticket numbers, handling file uploads transactionally, and creating the CPAR record with initial status."
+      },
+      {
+        "id": "12",
+        "title": "Backend: ApprovalService (Workflow Engine)",
+        "description": "Service Layer khusus untuk menangani state machine approval.",
+        "details": "Buat 'App/Services/ApprovalService.php'. Method: 'processApproval(Cpar $cpar, User $actor, Decision $decision)'. Logika: Cek status saat ini -> Validasi hak akses actor -> Update status CPAR -> Buat record di cpar_approvals. Handle logika 'reject' (kembali ke draft atau step sebelumnya).",
+        "testStrategy": "Unit test state transitions: Submitted -> Reviewing -> Investigating -> Verifying -> Approved.",
+        "priority": "high",
+        "dependencies": [
+          "11"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Kelas ApprovalService Dasar",
+            "description": "Inisialisasi kelas ApprovalService.php dengan dependency injection untuk Cpar, User, dan model terkait lainnya.",
+            "dependencies": [],
+            "details": "Buat file App/Services/ApprovalService.php. Inject Eloquent models: Cpar, User, CparApproval. Tambahkan method processApproval signature lengkap dengan parameter Cpar $cpar, User $actor, Decision $decision.",
+            "status": "pending",
+            "testStrategy": "Unit test: Verifikasi constructor menerima dependencies dengan benar dan tidak throw exception.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Validasi Status Transisi",
+            "description": "Buat logika validasi state machine untuk memastikan transisi legal (Submitted->Reviewing, Reviewing->Investigating, dll).",
+            "dependencies": [
+              1
+            ],
+            "details": "Definisikan state transitions dalam array/map (draft->submitted, submitted->reviewing, reviewing->investigating, investigating->verifying, verifying->approved). Method canTransition($currentStatus, $decision) return boolean. Throw InvalidTransitionException jika illegal.",
+            "status": "pending",
+            "testStrategy": "Unit test semua kombinasi valid/invalid transitions: assertTrue untuk legal, assertFalse dan exception untuk illegal.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Validasi Hak Akses Actor",
+            "description": "Implementasi pengecekan role/privilege user berdasarkan status CPAR saat ini dan decision yang diminta.",
+            "dependencies": [
+              1
+            ],
+            "details": "Method validateActorAccess($cpar, $actor, $decision). Logic: Supervisor untuk Reviewing->Investigating, Manager untuk Verifying->Approved, Creator untuk edit draft. Gunakan role dari User model atau tabel cpar_approvals.",
+            "status": "pending",
+            "testStrategy": "Unit test: Mock User dengan role berbeda, assert pass untuk authorized, AccessDeniedException untuk unauthorized.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Update Status CPAR dan Log History",
+            "description": "Update status CPAR dan buat record approval history di tabel cpar_approvals dalam satu transaksi.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Di dalam processApproval(): $cpar->status = $newStatus; $cpar->save(). Buat CparApproval::create(['cpar_id' => $cpar->id, 'user_id' => $actor->id, 'decision' => $decision, 'comment' => $comment, 'from_status' => $oldStatus]). Gunakan DB::transaction().",
+            "status": "pending",
+            "testStrategy": "Unit test transaksi: Simulasi success (status update + record approval), rollback pada failure (cek tidak ada perubahan).",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Handle Logika Khusus Reject/Revise",
+            "description": "Implementasi business logic untuk reject: kembali ke draft atau step sebelumnya berdasarkan rules bisnis.",
+            "dependencies": [
+              4
+            ],
+            "details": "Jika $decision == 'reject': logic kondisional - jika Reviewing->kembali ke Submitted, jika Investigating->kembali ke Reviewing. Update status mundur dan log 'rejected'. Jika 'revise' trigger notifikasi ke creator. Throw exception jika tidak bisa reject dari status tertentu.",
+            "status": "pending",
+            "testStrategy": "Unit test reject scenarios: Reviewing->Submitted, Investigating->Reviewing. Verifikasi status mundur dan approval record tepat.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 9,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Detail the state machine logic: validating transitions (e.g., Submitted->Reviewing), updating CPAR status, logging history in cpar_approvals, and handling rejections."
+      },
+      {
+        "id": "13",
+        "title": "Backend: CparController",
+        "description": "Controller utama untuk CPAR.",
+        "details": "Inject CparService. Method: index (list dengan search/filter), store (submit baru), show (detail), update (edit draft), updateProgress (input RCA/tindak lanjut). Gunakan 'StoreCparRequest' untuk validasi.",
+        "testStrategy": "Feature test endpoint store: pastikan data tersimpan dan redirect terjadi.",
+        "priority": "high",
+        "dependencies": [
+          "11"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Kelas StoreCparRequest untuk Validasi",
+            "description": "Membuat Form Request khusus untuk validasi data saat membuat CPAR baru, memisahkan validasi dari controller.",
+            "dependencies": [],
+            "details": "Gunakan php artisan make:request StoreCparRequest. Definisikan rules() untuk field-field CPAR seperti title, description, category. Tambahkan authorize() method jika diperlukan.",
+            "status": "pending",
+            "testStrategy": "Test validasi sukses dan gagal dengan data valid/invalid.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Method index dan show di CparController",
+            "description": "Buat method index untuk list CPAR dengan search/filter dan show untuk detail CPAR menggunakan CparService.",
+            "dependencies": [
+              1
+            ],
+            "details": "Inject CparService di constructor. Method index: terima request search/filter, panggil service->getList(), return Inertia::render(). Method show: Cpar $cpar, return detail data.",
+            "status": "pending",
+            "testStrategy": "Test endpoint index dengan parameter search, pastikan data terfilter benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implementasi Method store, update, dan updateProgress",
+            "description": "Buat method mutasi: store untuk submit baru, update untuk edit draft, updateProgress untuk RCA/tindak lanjut dengan validasi dan response Inertia.",
+            "dependencies": [
+              1
+            ],
+            "details": "Method store gunakan StoreCparRequest, panggil CparService->create(). Update dan updateProgress: validasi sederhana, service call, return redirect()->back() dengan flash message.",
+            "status": "pending",
+            "testStrategy": "Feature test store: pastikan data tersimpan, redirect benar, dan flash message muncul.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 3,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Define controller methods that utilize CparService. Focus on Request validation separation and response formatting for Inertia."
+      },
+      {
+        "id": "14",
+        "title": "Frontend: Layout & Navigation",
+        "description": "Membuat layout utama aplikasi dengan Sidebar dan Header.",
+        "details": "Buat 'Layouts/AppLayout.tsx'. Implementasi Sidebar responsive. Menu item dinamis berdasarkan Role user (Admin lihat menu Admin, Staff hanya My CPAR). Header menampilkan notifikasi (placeholder) dan profil user.",
+        "testStrategy": "Login sebagai Staff, pastikan menu Admin tidak muncul.",
+        "priority": "medium",
+        "dependencies": [
+          "8"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat AppLayout Component",
+            "description": "Membuat file Layouts/AppLayout.tsx dengan struktur dasar Sidebar, Header, dan area konten utama menggunakan children atau Outlet.",
+            "dependencies": [],
+            "details": "Gunakan grid CSS atau flexbox untuk layout responsive. Integrasikan dengan Inertia.js shared props untuk user data. Pastikan struktur mendukung nested routes.",
+            "status": "pending",
+            "testStrategy": "Render AppLayout kosong, pastikan struktur HTML Sidebar-Header-Main terbentuk dengan benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Sidebar Responsive",
+            "description": "Buat Sidebar yang responsive dengan toggle mobile dan menu collapse untuk layar kecil.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Tailwind CSS classes untuk responsive breakpoints. Tambahkan hamburger menu untuk mobile. Pastikan smooth transition saat toggle.",
+            "status": "pending",
+            "testStrategy": "Test di desktop (sidebar full width), tablet (collapse), mobile (hamburger menu berfungsi).",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Dynamic Navigation Menu Berdasarkan Role",
+            "description": "Implementasi menu item dinamis di Sidebar berdasarkan role user (Admin vs Staff).",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan props user.role dari Inertia shared data. Filter menu items: Admin lihat semua, Staff hanya 'My CPAR'. Tambahkan active state berdasarkan current route.",
+            "status": "pending",
+            "testStrategy": "Login sebagai Staff (menu Admin hilang), Admin (semua menu muncul), test active state saat navigasi.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create tasks for AppLayout component, responsive Sidebar implementation, and dynamic navigation menu based on user Role."
+      },
+      {
+        "id": "15",
+        "title": "Frontend: CPAR List (Index Page)",
+        "description": "Halaman daftar CPAR dengan fitur filtering dan pagination.",
+        "details": "Page 'Cpar/Index.tsx'. Gunakan TanStack Table atau implementasi manual dengan Shadcn Table. Fitur: Filter by Status, Department, Date Range. Search bar by Ticket Number. Pagination server-side via Inertia props.",
+        "testStrategy": "Cek pagination berfungsi. Cek filter status 'Open' hanya menampilkan CPAR open.",
+        "priority": "high",
+        "dependencies": [
+          "13",
+          "14"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup Data Table dengan TanStack Table",
+            "description": "Inisialisasi TanStack Table di Cpar/Index.tsx menggunakan Shadcn Table component beserta definisi kolom dasar CPAR.",
+            "dependencies": [],
+            "details": "Install @tanstack/react-table jika belum. Buat ColumnDef untuk kolom: Ticket Number, Status, Department, Date, Title. Gunakan data dari Inertia props sebagai initial data[1][2].",
+            "status": "pending",
+            "testStrategy": "Render table kosong, pastikan header kolom muncul dengan benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Server-side Filtering Hooks",
+            "description": "Buat state management untuk filter Status, Department, Date Range, dan Search by Ticket Number. Kirim query params via Inertia router.visit saat filter berubah.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan useState untuk filters. Buat debounced search. Update URL query params dengan router.visit({ preserveState: true, preserveScroll: true })[2].",
+            "status": "pending",
+            "testStrategy": "Ubah filter status 'Open', pastikan URL query berubah dan data reload.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Integrasi Pagination Server-side",
+            "description": "Tambahkan pagination controls menggunakan TanStack Table pagination API yang terhubung dengan Inertia props (currentPage, totalPages, etc.).",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan table.setPageIndex dan table.setPageSize. Render Pagination component dari Shadcn dengan server-side data dari props[2][5].",
+            "status": "pending",
+            "testStrategy": "Klik next page, pastikan data berubah sesuai server response.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Custom Rendering Status Badge dan Final Polish",
+            "description": "Render badge untuk status CPAR (Open, Closed, etc.) dan polish UI table dengan sorting, visibility toggle jika perlu.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Buat cell renderer untuk status menggunakan Badge component: if status==='open' -> Badge variant='default'. Tambahkan sorting pada kolom date dan ticket[1][2].",
+            "status": "pending",
+            "testStrategy": "Filter status Open, pastikan hanya badge hijau muncul dan data sesuai.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Outline implementation of the Data Table: defining columns, server-side filtering hooks, pagination UI, and status badge rendering."
+      },
+      {
+        "id": "16",
+        "title": "Frontend: CPAR Creation Form",
+        "description": "Formulir untuk submit CPAR baru.",
+        "details": "Page 'Cpar/Create.tsx'. Form field: Judul, Deskripsi (Rich Text/Textarea), Kategori (Select), Departemen Terkait, Urgency, Upload Lampiran (Multiple files). Gunakan 'useForm' Inertia untuk handling error validation.",
+        "testStrategy": "Submit form kosong, pastikan error validasi muncul. Submit data valid, pastikan redirect ke Index.",
+        "priority": "high",
+        "dependencies": [
+          "15"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup Form Structure dan useForm Inertia",
+            "description": "Buat struktur dasar halaman Cpar/Create.tsx dengan useForm dari Inertia.js",
+            "dependencies": [],
+            "details": "Import useForm dari @inertiajs/react, setup form data kosong untuk semua field, implementasi onSubmit handler dengan form.post()",
+            "status": "pending",
+            "testStrategy": "Pastikan form tidak error saat load halaman dan state form terinisialisasi dengan benar",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Form Fields Text Input",
+            "description": "Buat input field untuk Judul, Departemen Terkait, dan Urgency dengan controlled components",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan input text untuk Judul dan Departemen, select/radio untuk Urgency, bind dengan form data dari useForm, tambahkan label dan styling dasar",
+            "status": "pending",
+            "testStrategy": "Ketik di input, pastikan value berubah di form state, clear input pastikan kosong",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implementasi Deskripsi Rich Text/Textarea",
+            "description": "Buat field Deskripsi menggunakan textarea dengan dukungan rich text sederhana",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan textarea dengan rows=8, bind ke form.desc, optional: integrasi simple rich text editor seperti Quill.js atau React-Quill",
+            "status": "pending",
+            "testStrategy": "Ketik panjang text, pastikan tidak terpotong dan tersimpan di form state",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implementasi Select Kategori dan Validation Errors",
+            "description": "Buat dropdown Kategori dan sistem tampilan error validation dari Inertia",
+            "dependencies": [
+              1
+            ],
+            "details": "Fetch kategori dari props atau shared data, gunakan select dengan options, tampilkan form.errors.judul dll di bawah setiap field dengan styling merah",
+            "status": "pending",
+            "testStrategy": "Submit form kosong, pastikan semua error message muncul di posisi yang tepat",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "File Upload Multiple dengan Progress Bar",
+            "description": "Implementasi upload lampiran multiple files dengan progress indicator",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan input type=file multiple, track progress dengan XMLHttpRequest atau form.processing, tampilkan progress bar, handle file list preview dan remove",
+            "status": "pending",
+            "testStrategy": "Upload file besar, pastikan progress bar muncul dan update, submit form pastikan redirect ke index saat sukses",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Detail form fields implementation (Select, Textarea, File Input). Include validation error display and progress bar for file uploads."
+      },
+      {
+        "id": "17",
+        "title": "Frontend: CPAR Detail View (Informasi Dasar)",
+        "description": "Halaman detail CPAR menampilkan informasi tiket dan status.",
+        "details": "Page 'Cpar/Show.tsx'. Tampilkan Header (Nomor, Status Badge), Informasi Pelapor, Deskripsi Masalah, Lampiran (link download). Tampilkan Timeline progress sederhana.",
+        "testStrategy": "Buka detail CPAR ID 1, pastikan data sesuai database.",
+        "priority": "high",
+        "dependencies": [
+          "13",
+          "14"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Header dengan Nomor CPAR dan Status Badge",
+            "description": "Implementasikan komponen header di halaman Cpar/Show.tsx yang menampilkan nomor tiket CPAR dan badge status dengan styling yang konsisten.",
+            "dependencies": [],
+            "details": "Gunakan props dari Inertia untuk data CPAR. Buat StatusBadge component reusable dengan warna berbeda berdasarkan status (Open, In Progress, Closed). Pastikan responsive design.",
+            "status": "pending",
+            "testStrategy": "Buka halaman detail CPAR, verifikasi nomor tiket dan badge status muncul dengan benar sesuai data.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Tampilkan Informasi Pelapor dan Deskripsi Masalah",
+            "description": "Buat section untuk menampilkan data pelapor (nama, departemen, email) dan deskripsi masalah dengan layout yang bersih dan readable.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Card/Container pattern untuk struktur yang clean. Format data pelapor dalam grid layout. Render deskripsi dengan safe HTML jika rich text, atau plain text dengan line breaks.",
+            "status": "pending",
+            "testStrategy": "Pastikan informasi pelapor lengkap dan deskripsi masalah ter-render tanpa error XSS atau formatting issue.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implementasi Lampiran dengan Link Download Aman",
+            "description": "Tampilkan daftar lampiran file dengan link download yang secure dan preview thumbnail jika image.",
+            "dependencies": [
+              1
+            ],
+            "details": "Loop data attachments dari props CPAR. Generate secure download URL via route Laravel. Tambahkan icon file type dan ukuran file. Validasi file extension untuk keamanan.",
+            "status": "pending",
+            "testStrategy": "Upload file di form create, buka detail, klik download pastikan file terunduh dengan nama dan tipe benar.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create tasks for building the Detail view layout: Header info, Status indicators, and displaying attachments safely."
+      },
+      {
+        "id": "18",
+        "title": "Backend: ApprovalController & Endpoints",
+        "description": "API Endpoint untuk melakukan aksi approval.",
+        "details": "Endpoint POST /cpar/{id}/approve. Request body: decision (approve/reject/revise), comment. Panggil ApprovalService. Return back() dengan flash message.",
+        "testStrategy": "Test hit endpoint approval sebagai user yang tidak berhak, harus fail.",
+        "priority": "high",
+        "dependencies": [
+          "12"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat ApprovalController",
+            "description": "Membuat class ApprovalController dengan method approve untuk menangani endpoint POST /cpar/{id}/approve.",
+            "dependencies": [],
+            "details": "Gunakan namespace App\\Http\\Controllers. Inject ApprovalService dan Request. Validasi input decision (approve/reject/revise) dan comment. Terapkan middleware auth jika diperlukan.",
+            "status": "pending",
+            "testStrategy": "Test controller instantiation dan dependency injection ApprovalService.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Logic Endpoint Approve",
+            "description": "Implementasikan method approve: proses request, panggil ApprovalService.processApproval, handle response dengan back() dan flash message.",
+            "dependencies": [
+              1
+            ],
+            "details": "Ambil Cpar model berdasarkan {id}. Dapatkan current user sebagai actor. Panggil service dengan decision dan comment. Return redirect()->back()->with('success', message) atau handle error.",
+            "status": "pending",
+            "testStrategy": "Feature test: POST endpoint sebagai user berhak (success dengan flash), user tidak berhak (fail 403/422), validasi request body.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 3,
+        "recommendedSubtasks": 2,
+        "expansionPrompt": "Define the approve/reject endpoint logic, delegating to ApprovalService and handling redirection/feedback."
+      },
+      {
+        "id": "19",
+        "title": "Frontend: Komponen Approval Workflow & Timeline",
+        "description": "UI untuk melakukan approval dan melihat riwayat approval di halaman detail.",
+        "details": "Di 'Cpar/Show.tsx', tambahkan komponen 'ApprovalAction' (muncul jika user punya hak approve & status sesuai). Form approval: Textarea komentar & Tombol Approve/Reject. Tambahkan komponen 'ApprovalTimeline' visual (vertical stepper).",
+        "testStrategy": "Login sebagai Koordinator, buka CPAR status 'Submitted', pastikan tombol Approve muncul.",
+        "priority": "high",
+        "dependencies": [
+          "17",
+          "18"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Komponen ApprovalAction",
+            "description": "Membuat komponen ApprovalAction dengan form textarea komentar dan tombol Approve/Reject yang muncul kondisional berdasarkan permission user dan status CPAR.",
+            "dependencies": [],
+            "details": "Gunakan conditional rendering dengan hook useAuth() untuk cek role Koordinator dan status 'Submitted'. Integrasikan dengan Inertia form untuk submit approval. Tambahkan loading state pada tombol.",
+            "status": "pending",
+            "testStrategy": "Login sebagai Koordinator, buka CPAR 'Submitted', verifikasi tombol Approve muncul dan form submit berfungsi.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Komponen ApprovalTimeline",
+            "description": "Membuat komponen visual timeline vertikal (stepper) untuk menampilkan riwayat approval CPAR secara kronologis.",
+            "dependencies": [],
+            "details": "Gunakan library seperti react-vertical-timeline-component atau custom CSS Flexbox/Grid. Tampilkan data: user, action (Approve/Reject), timestamp, komentar. Fetch data dari props Inertia atau API.",
+            "status": "pending",
+            "testStrategy": "Buka CPAR dengan riwayat approval, pastikan timeline render urut dari atas ke bawah dengan icon dan detail lengkap.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Integrasi Komponen ke Cpar/Show.tsx",
+            "description": "Mengintegrasikan ApprovalAction dan ApprovalTimeline ke halaman detail CPAR dengan positioning yang tepat.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Tambahkan ApprovalAction di section action buttons (bawah header). ApprovalTimeline di section riwayat. Pastikan responsive design dan loading skeleton saat data fetch.",
+            "status": "pending",
+            "testStrategy": "Buka halaman Show.tsx sebagai Koordinator pada CPAR 'Submitted', verifikasi kedua komponen muncul dengan layout benar.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Design the ApprovalAction component (conditional rendering based on permissions) and the vertical Timeline visualizer for approval history."
+      },
+      {
+        "id": "20",
+        "title": "Frontend: Form Root Cause Analysis (RCA)",
+        "description": "UI untuk input analisis akar masalah oleh PIC/Koordinator.",
+        "details": "Komponen 'RootCauseForm'. Input: Analisis Penyebab (5 Why/Fishbone text), Tindakan Perbaikan (Corrective), Tindakan Pencegahan (Preventive), Target Selesai. Muncul saat status 'Reviewing'/'Investigating'.",
+        "testStrategy": "Input RCA, simpan, pastikan data tersimpan dan status berubah (jika logic mengizinkan).",
+        "priority": "medium",
+        "dependencies": [
+          "17"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Form Fields Utama RootCauseForm",
+            "description": "Implementasikan input fields untuk Analisis Penyebab (textarea untuk 5 Why/Fishbone), Tindakan Perbaikan (Corrective), Tindakan Pencegahan (Preventive), dan Target Selesai (date picker).",
+            "dependencies": [],
+            "details": "Gunakan useForm Inertia di komponen RootCauseForm.tsx. Tambahkan label, placeholder, dan struktur form dasar. Integrasikan dengan kondisi status 'Reviewing' atau 'Investigating'.",
+            "status": "pending",
+            "testStrategy": "Render form saat status tepat, pastikan fields muncul dengan benar tanpa error.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Validasi Logic Form RCA",
+            "description": "Tambahkan validasi required untuk semua fields, max length untuk textarea analisis (500 karakter), dan format date untuk Target Selesai.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan rules Inertia: required, max:500 untuk analisis, date untuk target. Tampilkan error messages di bawah setiap field. Test submit kosong untuk munculkan error.",
+            "status": "pending",
+            "testStrategy": "Submit form kosong/invalid, verifikasi error muncul. Submit valid, pastikan no error dan data siap kirim.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Integrasi Submit dan Simpan Data RCA",
+            "description": "Buat handler submit form untuk POST data ke backend, handle response sukses/error, dan update UI setelah simpan.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Gunakan post() dari useForm Inertia. Redirect atau update status CPAR setelah sukses. Tambahkan loading state dan toast notification untuk feedback user.",
+            "status": "pending",
+            "testStrategy": "Submit data valid, pastikan data tersimpan di backend dan UI update (misal status berubah atau form close).",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create tasks for the RCA input section. Include specific fields for Corrective/Preventive actions and validation logic."
+      },
+      {
+        "id": "21",
+        "title": "Backend: NotificationService (Email)",
+        "description": "Service untuk mengirim email notifikasi.",
+        "details": "Setup Mailable Laravel: 'CparSubmitted', 'CparActionRequired', 'CparStatusChanged'. Gunakan Queue untuk pengiriman asinkronus. NotificationService memicu email ke user terkait berdasarkan event.",
+        "testStrategy": "Gunakan driver 'log' atau Mailtrap. Trigger event, cek log/inbox apakah email tergenerate.",
+        "priority": "medium",
+        "dependencies": [
+          "12"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Mailable Class CparSubmitted",
+            "description": "Generate dan implementasikan Mailable Laravel untuk notifikasi CPAR Submitted dengan template email yang sesuai.",
+            "dependencies": [],
+            "details": "Gunakan `php artisan make:mail CparSubmitted --markdown=emails.cpar-submitted`. Implementasikan toMail() dengan data CPAR dan link detail. Tambahkan trait Queueable untuk asinkronus.",
+            "status": "pending",
+            "testStrategy": "Test preview email dengan `php artisan tinker` dan cek tampilan di browser.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Mailable Class CparActionRequired & CparStatusChanged",
+            "description": "Generate Mailable untuk notifikasi CPAR Action Required dan Status Changed dengan template yang tepat.",
+            "dependencies": [
+              1
+            ],
+            "details": "Buat `php artisan make:mail CparActionRequired --markdown=emails.cpar-action-required` dan `CparStatusChanged`. Sesuaikan konten dengan status terkini, user terkait, dan action link. Implementasikan via(['mail']) dan Queueable.",
+            "status": "pending",
+            "testStrategy": "Gunakan Mailtrap untuk test pengiriman dan verifikasi konten email sesuai data CPAR.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat NotificationService Class",
+            "description": "Implementasikan NotificationService untuk trigger email berdasarkan event CPAR dengan queue.",
+            "dependencies": [
+              2
+            ],
+            "details": "Buat `App/Services/NotificationService.php`. Method: sendCparSubmitted($cpar), sendActionRequired($cpar, $user), sendStatusChanged($cpar, $oldStatus, $newStatus). Gunakan $user->notify(new CparSubmitted($cpar)) dengan queue.",
+            "status": "pending",
+            "testStrategy": "Test service method dengan Mock User dan CPAR, verifikasi notification dipush ke queue.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Setup Queue dan Integrasi dengan Event",
+            "description": "Konfigurasi queue untuk email dan integrasikan NotificationService ke event workflow CPAR.",
+            "dependencies": [
+              3
+            ],
+            "details": "Setup QUEUE_CONNECTION=database/redis di .env. Buat listener di EventServiceProvider untuk event CparSubmitted, CparActionRequired, CparStatusChanged yang panggil NotificationService. Jalankan queue worker.",
+            "status": "pending",
+            "testStrategy": "Gunakan `php artisan queue:work --once` dengan driver 'log'. Trigger event dan cek log queue apakah email tergenerate dengan benar.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "List required Mailables. Define the service logic to trigger emails via Queue based on events."
+      },
+      {
+        "id": "22",
+        "title": "Backend: In-App Notification System",
+        "description": "Menyimpan notifikasi ke database untuk ditampilkan di aplikasi.",
+        "details": "Gunakan tabel 'notifications' bawaan Laravel. Buat Notification class 'CparNotification'. Simpan data: message, link_url, type. Broadcast via Reverb/Pusher (opsional, tahap awal database only cukup).",
+        "testStrategy": "Buat notifikasi, cek tabel notifications.",
+        "priority": "medium",
+        "dependencies": [
+          "21"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup Tabel Notifications Database",
+            "description": "Siapkan tabel notifications bawaan Laravel untuk menyimpan data notifikasi in-app.",
+            "dependencies": [],
+            "details": "Gunakan php artisan notifications:table jika belum ada, atau modifikasi migration existing untuk menambahkan kolom message, link_url, type. Pastikan User model menggunakan Notifiable trait. Jalankan php artisan migrate.",
+            "status": "pending",
+            "testStrategy": "Verifikasi tabel notifications ada di database dengan kolom yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat CparNotification Class",
+            "description": "Buat Notification class bernama CparNotification menggunakan artisan command untuk database channel.",
+            "dependencies": [
+              1
+            ],
+            "details": "Jalankan php artisan make:notification CparNotification. Implementasikan via() return ['database'], toArray() dengan message, link_url, type. Gunakan Queueable dan ShouldQueue untuk performa.",
+            "status": "pending",
+            "testStrategy": "Test instantiation class dan cek struktur data toArray() mengandung field yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implementasi Logic Simpan Notifikasi",
+            "description": "Integrasikan pengiriman notifikasi pada key events CPAR menggunakan CparNotification.",
+            "dependencies": [
+              2
+            ],
+            "details": "Buat method di CparService atau ApprovalService untuk trigger $user->notify(new CparNotification($data)) pada event seperti submit, approval, status change. Test dengan trigger event dan cek data tersimpan di tabel notifications.",
+            "status": "pending",
+            "testStrategy": "Trigger event CPAR (store/update), verifikasi record baru muncul di tabel notifications dengan data message, link_url, type yang benar.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Setup database notifications table. Create Notification class. Implement logic to store notifications on key events."
+      },
+      {
+        "id": "23",
+        "title": "Frontend: Notification Center",
+        "description": "UI Dropdown notifikasi di Header.",
+        "details": "Fetch notifikasi user via Inertia Shared Props atau API call lazy loading. Tampilkan list notifikasi unread. Fitur 'Mark as read'.",
+        "testStrategy": "Klik lonceng notifikasi, pastikan list muncul.",
+        "priority": "low",
+        "dependencies": [
+          "22"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Komponen Dropdown Notifikasi di Header",
+            "description": "Implementasikan UI dropdown notifikasi menggunakan CoreUI CDropdown di Layout Header yang sudah ada.",
+            "dependencies": [],
+            "details": "Gunakan CDropdown dengan icon lonceng sebagai toggler. Tambahkan badge untuk unread count. Integrasikan dengan AppLayout.tsx dari Task 14.",
+            "status": "pending",
+            "testStrategy": "Klik icon lonceng, pastikan dropdown muncul dan menutup dengan benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Fetch Data Notifikasi Unread",
+            "description": "Fetch list notifikasi unread user via Inertia Shared Props atau API lazy loading saat dropdown dibuka.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Inertia shared props untuk initial data atau axios/fetch saat dropdown toggle. Tampilkan list dengan title, time, dan unread status.",
+            "status": "pending",
+            "testStrategy": "Buka dropdown, pastikan list notifikasi unread muncul dengan data yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Fitur Mark as Read dan Update Count",
+            "description": "Implementasikan tombol 'Mark all as read' dan auto-mark saat item diklik, update badge count real-time.",
+            "dependencies": [
+              2
+            ],
+            "details": "Buat API endpoint untuk mark read. Gunakan optimistic update untuk UI response cepat. Update badge unread count di header secara real-time.",
+            "status": "pending",
+            "testStrategy": "Klik item notifikasi atau tombol mark all, pastikan badge count berkurang dan status berubah.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 4,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Build the Notification Dropdown UI. Implement logic to fetch unread count and mark as read."
+      },
+      {
+        "id": "24",
+        "title": "Backend: DashboardController & Stats Aggregation",
+        "description": "Logika agregasi data untuk dashboard.",
+        "details": "Query count CPAR per status, per departemen, dan tren bulanan. Optimasi query dengan cache sederhana jika perlu. Return data struct untuk chart.",
+        "testStrategy": "Verifikasi angka statistik sesuai dengan jumlah record di database.",
+        "priority": "medium",
+        "dependencies": [
+          "13"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat DashboardController",
+            "description": "Implementasikan controller utama untuk menangani request dashboard dan mengembalikan data agregasi.",
+            "dependencies": [],
+            "details": "Gunakan Laravel controller pattern. Buat method index() yang memanggil service untuk agregasi data CPAR. Return JSON atau view dengan struct data untuk chart (per status, departemen, tren bulanan).",
+            "status": "pending",
+            "testStrategy": "Test endpoint dashboard: pastikan response berisi data agregasi yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasi Query Agregasi Stats CPAR",
+            "description": "Tulis query Eloquent/SQL untuk menghitung count CPAR per status, per departemen, dan tren bulanan.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan DB::table atau Cpar model dengan groupBy status/departemen. Untuk tren: group by MONTH(created_at). Optimasi dengan select() dan index database jika perlu. Kembalikan array struct siap untuk chart.",
+            "status": "pending",
+            "testStrategy": "Unit test query: bandingkan hasil dengan count manual record di DB.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Tambahkan Cache Sederhana & Optimasi",
+            "description": "Implementasikan caching untuk query agregasi agar performa dashboard optimal.",
+            "dependencies": [
+              2
+            ],
+            "details": "Gunakan Laravel Cache::remember() dengan key unik (misal 'dashboard_stats') dan TTL 5-15 menit. Clear cache saat CPAR berubah via event observer. Test hit rate cache.",
+            "status": "pending",
+            "testStrategy": "Test cache: hit endpoint 2x berturut, kedua harus dari cache (cek waktu eksekusi).",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Define aggregation queries for dashboard metrics (counts per status, department, monthly trends)."
+      },
+      {
+        "id": "25",
+        "title": "Frontend: Dashboard Visualization",
+        "description": "Halaman Dashboard dengan grafik dan statistik.",
+        "details": "Page 'Dashboard.tsx'. Gunakan library charting (misal: 'recharts'). Tampilkan: Cards (Total, Open, Overdue), Pie Chart (Kategori), Bar Chart (Tren Bulanan).",
+        "testStrategy": "Pastikan chart me-render data yang dikirim dari backend.",
+        "priority": "medium",
+        "dependencies": [
+          "24"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup Library Charting dan Layout Cards",
+            "description": "Install dan integrasikan library Recharts ke proyek, serta buat layout utama Dashboard.tsx dengan cards statistik Total, Open, Overdue.",
+            "dependencies": [],
+            "details": "Gunakan npm install recharts. Buat komponen Cards menggunakan data props dari backend. Pastikan responsive design dengan grid atau flexbox.",
+            "status": "pending",
+            "testStrategy": "Verifikasi cards menampilkan angka statistik dengan benar dari data dummy atau props.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat Komponen Pie Chart untuk Kategori",
+            "description": "Develop komponen PieChart yang menerima data props untuk menampilkan distribusi kategori CPAR dalam bentuk pie chart.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Recharts PieChart, Pie, Cell, Tooltip, Legend. Format data sebagai array {name, value}. Tambahkan interaktivitas hover dan legend.",
+            "status": "pending",
+            "testStrategy": "Test render dengan data kategori berbeda, pastikan persentase dan warna akurat.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Buat Komponen Bar Chart Tren Bulanan",
+            "description": "Implementasikan BarChart untuk menampilkan tren CPAR bulanan menggunakan data props dari backend.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan Recharts BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip. Data format: array bulan dan nilai (misal total CPAR). Tambahkan animasi.",
+            "status": "pending",
+            "testStrategy": "Pastikan chart me-render data tren bulanan dengan benar dan interaktif saat hover.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Integrate chart library (e.g., Recharts). Create components for Pie Chart and Bar Chart using data props."
+      },
+      {
+        "id": "26",
+        "title": "Backend: ReportController & Export Service",
+        "description": "Fitur generate laporan PDF dan Excel.",
+        "details": "Install 'barryvdh/laravel-dompdf' dan 'maatwebsite/excel'. Buat 'ReportService'. Method: generatePdf(filter), generateExcel(filter). Laporan berisi rekapitulasi CPAR dalam periode tertentu.",
+        "testStrategy": "Hit endpoint export, pastikan file terdownload dan bisa dibuka.",
+        "priority": "medium",
+        "dependencies": [
+          "13"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Install Dependencies PDF dan Excel",
+            "description": "Install package 'barryvdh/laravel-dompdf' dan 'maatwebsite/excel' untuk generate laporan.",
+            "dependencies": [],
+            "details": "Jalankan composer require barryvdh/laravel-dompdf dan maatwebsite/excel. Publish config jika diperlukan dan setup service provider di config/app.php.",
+            "status": "pending",
+            "testStrategy": "Cek composer.json dan vendor directory untuk memastikan package terinstall dengan benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Buat ReportService dengan Method Dasar",
+            "description": "Buat class ReportService dengan method generatePdf(filter) dan generateExcel(filter) untuk rekap CPAR.",
+            "dependencies": [
+              1
+            ],
+            "details": "Buat App\\Services\\ReportService.php. Inject Cpar model/service. Query data CPAR berdasarkan filter periode. Return data formatted untuk export.",
+            "status": "pending",
+            "testStrategy": "Unit test method dengan mock data CPAR, pastikan return struktur data yang benar untuk PDF/Excel.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implement Logic Generate PDF Report",
+            "description": "Implementasi generatePdf() menggunakan DomPDF untuk laporan rekapitulasi CPAR dengan formatting.",
+            "dependencies": [
+              2
+            ],
+            "details": "Gunakan DomPDF::loadView(). Buat blade view reports/cpar-rekap-pdf.blade.php dengan table Tailwind-styled. Handle filter periode, total, summary.",
+            "status": "pending",
+            "testStrategy": "Test generate PDF dengan data sample, cek apakah file bisa dibuat dan konten sesuai filter.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Implement Logic Generate Excel dan ReportController",
+            "description": "Implementasi generateExcel() dengan Laravel Excel dan buat ReportController dengan endpoint export.",
+            "dependencies": [
+              2,
+              3
+            ],
+            "details": "Buat Export class CparRekapExport implements FromCollection. Controller method POST /reports/export dengan response download. Support PDF dan Excel format.",
+            "status": "pending",
+            "testStrategy": "Feature test hit endpoint export, verifikasi file terdownload dengan nama benar dan bisa dibuka di Excel/PDF viewer.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Implement PDF and Excel generation logic. Define data scope for reports and formatting requirements."
+      },
+      {
+        "id": "27",
+        "title": "Frontend: Reporting UI",
+        "description": "Halaman untuk memilih parameter laporan.",
+        "details": "Page 'Report/Index.tsx'. Form filter: Tanggal Mulai/Akhir, Departemen, Status. Tombol 'Export PDF' dan 'Export Excel'.",
+        "testStrategy": "Pilih range tanggal, klik export.",
+        "priority": "low",
+        "dependencies": [
+          "26"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Form Filter Parameter Laporan",
+            "description": "Implementasikan form dengan field Tanggal Mulai/Akhir, Departemen (select), dan Status (select) menggunakan useState atau useForm di halaman Report/Index.tsx.",
+            "dependencies": [],
+            "details": "Gunakan controlled components dengan useState untuk setiap field. Tambahkan label dan validasi sederhana untuk tanggal. Integrasikan dengan Shadcn UI components jika tersedia untuk konsistensi.",
+            "status": "pending",
+            "testStrategy": "Isi form dengan data valid dan kosong, pastikan state berubah sesuai input dan error muncul jika diperlukan.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasikan Tombol Export PDF dan Excel",
+            "description": "Tambahkan tombol Export PDF dan Export Excel yang memanggil API download berdasarkan parameter form saat diklik.",
+            "dependencies": [
+              1
+            ],
+            "details": "Gunakan FormData untuk mengirim parameter filter ke endpoint backend. Handle response sebagai blob untuk download file. Tampilkan loading state dan error handling jika gagal.",
+            "status": "pending",
+            "testStrategy": "Pilih parameter, klik export, pastikan file terdownload dengan nama dan format benar tanpa error.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 3,
+        "recommendedSubtasks": 2,
+        "expansionPrompt": "Create a simple form for selecting report parameters (date range, type) and triggering the download."
+      },
+      {
+        "id": "28",
+        "title": "Implementasi Deadline Reminder Scheduler",
+        "description": "Task Scheduling untuk cek CPAR yang mendekati atau lewat SLA.",
+        "details": "Buat command 'cpar:check-deadlines'. Query CPAR open dimana target_date < now() atau H-1. Trigger NotificationService untuk kirim email reminder ke PIC.",
+        "testStrategy": "Jalankan 'php artisan cpar:check-deadlines' manual, cek apakah notifikasi terkirim.",
+        "priority": "medium",
+        "dependencies": [
+          "21"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Buat Artisan Command cpar:check-deadlines",
+            "description": "Membuat command Artisan baru untuk mengecek deadline CPAR yang mendekati atau lewat SLA sesuai spesifikasi.",
+            "dependencies": [],
+            "details": "Gunakan 'php artisan make:command CheckCparDeadlines'. Implementasikan handle() method dengan query CPAR open dimana target_date <= now() atau target_date = now() + 1 hari. Siapkan logic untuk collect CPAR yang memenuhi kriteria.",
+            "status": "pending",
+            "testStrategy": "Jalankan manual 'php artisan cpar:check-deadlines' dan verifikasi output console",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Implementasikan Logic Query dan Trigger Notification",
+            "description": "Menambahkan detailed logic query database dan integrasi NotificationService untuk kirim email reminder ke PIC CPAR.",
+            "dependencies": [
+              1
+            ],
+            "details": "Query: Cpar::where('status', 'open')->where(function($q) { $q->where('target_date', '<=', now())->orWhere('target_date', now()->addDay()); }). Pastikan trigger NotificationService::sendEmailReminder($cpar, $pic). Log jumlah CPAR yang diproses.",
+            "status": "pending",
+            "testStrategy": "Buat test data CPAR dengan target_date H-1 dan lewat, jalankan command, cek email terkirim via Mailtrap atau log.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Schedule Command di Console Kernel",
+            "description": "Mendaftarkan command ke scheduler Laravel di app/Console/Kernel.php untuk eksekusi otomatis.",
+            "dependencies": [
+              2
+            ],
+            "details": "Di method schedule(), tambahkan $schedule->command('cpar:check-deadlines')->dailyAt('09:00')->weekdays(); atau everyMinute() untuk testing. Register command di $commands array jika perlu. Test dengan 'php artisan schedule:run'.",
+            "status": "pending",
+            "testStrategy": "Jalankan 'php artisan schedule:list' untuk verifikasi, test 'php artisan schedule:run' dan pastikan command tereksekusi.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Create the Artisan command for checking deadlines. Schedule it in console kernel. detailed logic for identifying 'near deadline' items."
+      },
+      {
+        "id": "29",
+        "title": "Security & Validation Hardening",
+        "description": "Review keamanan input file dan akses.",
+        "details": "Pastikan validasi file upload (mime types: pdf, jpg, docx; max size 5MB). Pastikan semua endpoint terlindungi Policy. Cek XSS di input rich text.",
+        "testStrategy": "Coba upload file .exe, harus gagal. Coba inject script tag di deskripsi.",
+        "priority": "high",
+        "dependencies": [
+          "13"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Review dan Perkuat Validasi File Upload",
+            "description": "Audit aturan validasi file upload untuk memastikan hanya mime types pdf, jpg, docx dengan ukuran maksimal 5MB yang diterima, termasuk pengecekan magic bytes dan MIME type.",
+            "dependencies": [],
+            "details": "Implementasikan whitelist extension (.pdf, .jpg, .docx), verifikasi MIME type dan magic bytes (signature file), batasi ukuran 5MB, rename file dengan UUID untuk keamanan penyimpanan[1][2][5].",
+            "status": "pending",
+            "testStrategy": "Coba upload file .exe, polyglot JPEG-PHP, dan file >5MB; pastikan semuanya ditolak dengan error yang tepat.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Audit Permissions dan Policy Endpoint",
+            "description": "Periksa semua route dan endpoint untuk memastikan dilindungi dengan policy Laravel yang tepat berdasarkan role user.",
+            "dependencies": [],
+            "details": "Gunakan middleware auth dan policy gates, terapkan role-based access control (RBAC), verifikasi setiap controller method memiliki authorization check[1].",
+            "status": "pending",
+            "testStrategy": "Test akses endpoint dengan user unauthorized (role berbeda), pastikan 403 Forbidden dikembalikan.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Implementasi Sanitasi XSS pada Rich Text Input",
+            "description": "Terapkan sanitasi dan escape input rich text untuk mencegah serangan XSS di deskripsi atau field HTML.",
+            "dependencies": [],
+            "details": "Gunakan Laravel's Purify atau DOMPurify di frontend React, whitelist allowed tags/attributes, escape output dengan {{ }} Inertia[1].",
+            "status": "pending",
+            "testStrategy": "Inject <script>alert('XSS')</script> di input rich text, verifikasi tidak dieksekusi di browser.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Testing Komprehensif dan Dokumentasi Keamanan",
+            "description": "Lakukan penetration testing keseluruhan implementasi dan dokumentasikan hasil audit security.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Jalankan test cases dari test strategy semua subtask, scan vulnerability dengan tools seperti OWASP ZAP, update dokumentasi security policy[1][2].",
+            "status": "pending",
+            "testStrategy": "Simulasi serangan lengkap: upload malicious file, unauthorized access, XSS injection; pastikan semua gagal.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 5,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Review file upload validation rules. Audit route permissions. Implement sanitation for rich text inputs."
+      },
+      {
+        "id": "30",
+        "title": "Deployment Preparation & Final Polish",
+        "description": "Persiapan deployment ke server produksi.",
+        "details": "Konfigurasi 'php artisan config:cache', 'route:cache'. Setup supervisor untuk Queue Worker. Build assets frontend 'npm run build'. Pastikan storage permission link benar.",
+        "testStrategy": "Simulasi production build di local. Cek performa load.",
+        "priority": "medium",
+        "dependencies": [
+          "29"
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Verifikasi Konfigurasi ENV Produksi",
+            "description": "Pastikan file .env sudah disesuaikan untuk environment produksi termasuk APP_ENV=production, APP_DEBUG=false, dan kredensial database aman.",
+            "dependencies": [],
+            "details": "Cek dan update variabel seperti DB_HOST, QUEUE_CONNECTION=redis, CACHE_DRIVER=redis. Hindari commit .env ke repo. Gunakan .env.example sebagai template.[1][3]",
+            "status": "pending",
+            "testStrategy": "Jalankan php artisan config:show untuk verifikasi nilai config yang benar.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 2,
+            "title": "Setup Storage Linking dan Permissions",
+            "description": "Jalankan php artisan storage:link dan set permission yang benar untuk direktori storage dan bootstrap/cache.",
+            "dependencies": [
+              1
+            ],
+            "details": "Eksekusi chmod -R 775 storage bootstrap/cache. Pastikan web server owner (www-data) bisa tulis ke direktori tersebut untuk log dan session.[4][5]",
+            "status": "pending",
+            "testStrategy": "Coba upload file atau generate log, pastikan tidak ada permission denied error.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 3,
+            "title": "Optimasi Laravel dengan Cache Commands",
+            "description": "Jalankan perintah optimasi seperti php artisan config:cache, route:cache, view:cache, dan event:cache.",
+            "dependencies": [
+              2
+            ],
+            "details": "Gunakan php artisan config:cache, route:cache, view:cache untuk boost performa. Clear cache lama dengan cache:clear sebelumnya.[1][4][5]",
+            "status": "pending",
+            "testStrategy": "Cek ukuran file di bootstrap/cache, pastikan config.php dan routes.php sudah cached.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 4,
+            "title": "Build Assets Frontend Produksi",
+            "description": "Install dependencies dan jalankan npm run build untuk kompilasi assets React/Inertia.",
+            "dependencies": [
+              3
+            ],
+            "details": "Jalankan npm ci --production && npm run build. Pastikan vite.config.js atau mix config sudah untuk production mode dengan minification.[2]",
+            "status": "pending",
+            "testStrategy": "Buka halaman app di browser, cek console tidak ada asset 404 error dan bundle size optimal.",
+            "parentId": "undefined"
+          },
+          {
+            "id": 5,
+            "title": "Konfigurasi Supervisor untuk Queue Worker",
+            "description": "Setup dan start supervisor config untuk menjalankan Laravel queue worker secara persistent.",
+            "dependencies": [
+              4
+            ],
+            "details": "Buat file /etc/supervisor/conf.d/laravel-worker.conf dengan [program:laravel-worker], command=php /path/to/artisan queue:work --sleep=3 --tries=3. Jalankan supervisorctl reread, update, start.[1]",
+            "status": "pending",
+            "testStrategy": "Dispatch job test ke queue, cek supervisorctl status dan log worker memproses job.",
+            "parentId": "undefined"
+          }
+        ],
+        "complexity": 6,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Create deployment checklist: ENV configuration, storage linking, optimization commands (config:cache), and Supervisor setup for queues."
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2025-12-31T17:18:47.725Z",
+      "taskCount": 30,
+      "completedCount": 0,
+      "tags": [
+        "master"
+      ]
+    }
+  }
+}
